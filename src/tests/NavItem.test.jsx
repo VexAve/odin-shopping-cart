@@ -1,0 +1,46 @@
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import NavItem from "../components/NavItem";
+
+describe("NavItem component", () => {
+  it("matches snapshot", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <NavItem to="Home" />
+      </MemoryRouter>
+    );
+    expect(container).toMatchSnapshot();
+  });
+
+  it("starts active at home", () => {
+    render(
+      <MemoryRouter>
+        <NavItem to="Home" />
+      </MemoryRouter>
+    );
+
+    const link = screen.getByRole("link");
+
+    expect(link).toHaveClass("active");
+  });
+
+  it("becomes active after click", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <NavItem to="Shop" />
+      </MemoryRouter>
+    );
+
+    const link = screen.getByRole("link");
+
+    expect(link).not.toHaveClass("active");
+
+    await user.click(link);
+
+    expect(link).toHaveClass("active");
+  });
+});
