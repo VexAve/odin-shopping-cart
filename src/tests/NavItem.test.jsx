@@ -21,7 +21,7 @@ describe("NavItem component", () => {
       </MemoryRouter>
     );
 
-    const link = screen.getByRole("link");
+    const link = screen.getByRole("link", { name: "Home" });
 
     expect(link).toHaveClass("active");
   });
@@ -35,7 +35,7 @@ describe("NavItem component", () => {
       </MemoryRouter>
     );
 
-    const link = screen.getByRole("link");
+    const link = screen.getByRole("link", { name: "Shop" });
 
     expect(link).not.toHaveClass("active");
 
