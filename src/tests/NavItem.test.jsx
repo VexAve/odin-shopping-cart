@@ -6,12 +6,18 @@ import NavItem from "../components/NavItem";
 
 describe("NavItem component", () => {
   it("matches snapshot", () => {
-    const { container } = render(
+    render(
       <MemoryRouter>
         <NavItem to="Home" />
+        <NavItem to="Shop" />
       </MemoryRouter>
     );
-    expect(container).toMatchSnapshot();
+
+    const homeLink = screen.getByRole("link", { name: "Home" });
+    const shopLink = screen.getByRole("link", { name: "Shop" });
+
+    expect(homeLink).toHaveAttribute("href", "/");
+    expect(shopLink).toHaveAttribute("href", "/shop");
   });
 
   it("starts active at home", () => {
