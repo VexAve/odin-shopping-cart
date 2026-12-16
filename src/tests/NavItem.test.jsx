@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router";
 import NavItem from "../components/NavItem";
 
 describe("NavItem component", () => {
-  it("matches snapshot", () => {
+  it("renders correctly", () => {
     render(
       <MemoryRouter>
         <NavItem to="Home" />
