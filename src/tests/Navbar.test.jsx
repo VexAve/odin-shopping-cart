@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import Navbar from "../components/Navbar";
 
-describe("NavItem component", () => {
+describe("Navbar component", () => {
   it("renders correctly", () => {
     render(
       <MemoryRouter>
